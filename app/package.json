@@ -1,0 +1,16 @@
+{
+  "name": "how-to-iphone",
+  "version": "0.1.0",
+  "description": "How To iPhone. Local backend that calls Claude for real, version-aware phone help.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

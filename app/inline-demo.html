@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To iPhone</title>
+<style>
+  :root{ color-scheme: light;
+    --bg:#FFFFFF; --panel:#F4F4F6; --ink:#1B1F24; --muted:#6B7280; --line:#E6E6EA;
+    --accent:#5B5BD6; --accent-dark:#4644C9; --user:#5B5BD6; --warn:#D9483B; --ok:#1E9E5A; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:#EEF0F5;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:14px 10px 22px;}
+  .note{max-width:430px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:12px;}
+  .phone{width:400px;max-width:96vw;height:720px;background:#000;border-radius:46px;padding:11px;
+    box-shadow:0 18px 50px rgba(30,40,80,.28);position:relative;}
+  .screen{background:var(--bg);width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:120px;height:22px;background:#000;border-radius:14px;z-index:40;}
+  .hdr{flex:none;display:flex;align-items:center;justify-content:space-between;padding:40px 16px 11px;border-bottom:1px solid var(--line);background:#fff;}
+  .hdr .name{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;}
+  .logo{width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#6D6AF0,#4644C9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+  .hdr .ic{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);}
+  .thread{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:8px 16px 0;}
+  .empty .biglogo{width:56px;height:56px;border-radius:17px;background:linear-gradient(135deg,#6D6AF0,#4644C9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;box-shadow:0 8px 20px rgba(75,70,201,.35);}
+  .empty h2{font-size:21px;margin:6px 0 0;font-weight:800;}
+  .empty p{font-size:14px;color:var(--muted);margin:0;max-width:300px;line-height:1.5;}
+  .row{display:flex;gap:9px;align-items:flex-end;}
+  .row.user{flex-direction:row-reverse;}
+  .av{width:29px;height:29px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .av.ai{background:linear-gradient(135deg,#6D6AF0,#4644C9);color:#fff;}
+  .av.me{background:#E7E8EE;color:#4B5563;}
+  .bubble{max-width:82%;padding:12px 14px;border-radius:17px;font-size:15px;line-height:1.5;}
+  .bubble.ai{background:var(--panel);border-bottom-left-radius:6px;}
+  .bubble.me{background:var(--user);color:#fff;border-bottom-right-radius:6px;}
+  .thumb{width:110px;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.4);margin-top:8px;}
+  .thumb img{display:block;width:100%;}
+  .answer .lead{margin:0 0 11px;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:10px;}
+  .step .txt{font-size:14.5px;font-weight:600;line-height:1.45;}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:8px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;margin-right:8px;}
+  .vnote{font-size:12px;color:var(--muted);margin:0 2px 11px;}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  .tbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);}
+  .tbtn.warn{color:var(--warn);border-color:#F3C9C4;background:#FFF6F5;}
+  .tbtn.ok{color:var(--ok);border-color:#BFE6CE;background:#F3FBF6;}
+  .err{color:var(--warn);font-weight:600;}
+  .typing{display:flex;gap:5px;padding:13px 15px;background:var(--panel);border-radius:17px;border-bottom-left-radius:6px;width:fit-content;}
+  .typing i{width:8px;height:8px;border-radius:50%;background:#B6BAC6;animation:bob 1.2s infinite;}
+  .typing i:nth-child(2){animation-delay:.15s;} .typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-5px);opacity:1;}}
+  .composer{flex:none;border-top:1px solid var(--line);background:#fff;padding:11px 13px 14px;}
+  .attach-chip{display:none;align-items:center;gap:8px;background:#EEF0FF;border:1px solid #D8DAFb;color:var(--accent-dark);border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px;width:fit-content;}
+  .attach-chip.show{display:flex;}
+  .attach-chip .x{cursor:pointer;font-weight:800;opacity:.7;}
+  .bar{display:flex;align-items:flex-end;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:5px 5px 5px 8px;}
+  .iconbtn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none;}
+  .iconbtn:hover{background:#E6E6EC;}
+  .bar textarea{flex:1;border:none;background:transparent;resize:none;font-size:16px;font-family:inherit;line-height:1.4;max-height:90px;padding:9px 2px;color:var(--ink);outline:none;}
+  .send{width:38px;height:38px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;}
+  .send:disabled{background:#C9CAD6;cursor:default;}
+  .hint{text-align:center;font-size:11px;color:var(--muted);margin-top:7px;}
+</style>
+</head>
+<body>
+  <div class="note">Live demo running in chat. Type a real question (for example, "how do I turn on Do Not Disturb on iPhone"). Answers are generated on the fly. Web search, screenshot reading, and real images run in the full local version.</div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="hdr">
+        <div class="name"><span class="logo">✦</span> How To iPhone</div>
+        <div class="ic" title="New chat" onclick="reset()">✎</div>
+      </div>
+      <div class="thread" id="thread"></div>
+      <div class="composer">
+        <div class="attach-chip" id="chip">
+          <span id="chipLabel">🖼 Screenshot attached</span>
+          <span class="x" onclick="clearAttach()">✕</span>
+        </div>
+        <div class="bar">
+          <button class="iconbtn" title="Attach a photo" onclick="document.getElementById('file').click()">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-3 6 5"/></svg>
+          </button>
+          <input type="file" id="file" accept="image/*" style="display:none" onchange="onFile(event)">
+          <textarea id="input" rows="1" placeholder="Ask how to do something on your phone" oninput="autosize(this);toggleSend()"></textarea>
+          <button class="send" id="sendBtn" disabled onclick="send()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="hint">Demo inference. The full app also checks the web and reads your screenshot.</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const thread = document.getElementById("thread");
+  const input = document.getElementById("input");
+  let attachedDataUrl = null;
+  let lastSteps = [];
+
+  function greeting(){
+    thread.innerHTML = `
+      <div class="empty">
+        <div class="biglogo">✦</div>
+        <h2>How can I help with your phone?</h2>
+        <p>Describe what you are trying to do on your phone in plain English, and attach a screenshot if you can. I will guide you through it.</p>
+      </div>`;
+  }
+  function autosize(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,90)+"px";}
+  function toggleSend(){document.getElementById("sendBtn").disabled = input.value.trim()==="" && !attachedDataUrl;}
+  function clearAttach(){attachedDataUrl=null;document.getElementById("file").value="";document.getElementById("chip").classList.remove("show");toggleSend();}
+  function onFile(e){
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { attachedDataUrl = reader.result;
+      document.getElementById("chipLabel").textContent = "🖼 " + f.name;
+      document.getElementById("chip").classList.add("show"); toggleSend(); };
+    reader.readAsDataURL(f);
+  }
+  function reset(){clearAttach();input.value="";autosize(input);toggleSend();greeting();}
+
+  function bubble(role, html){
+    const row=document.createElement("div");
+    row.className="row "+(role==="me"?"user":"");
+    row.innerHTML=`<div class="av ${role==="me"?"me":"ai"}">${role==="me"?"🙂":"✦"}</div><div class="bubble ${role==="me"?"me":"ai"}">${html}</div>`;
+    thread.appendChild(row); thread.scrollTop=thread.scrollHeight; return row;
+  }
+  function esc(s){return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+  function extractJson(text){
+    if(!text) return null;
+    let t = String(text).trim();
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if(fence) t = fence[1].trim();
+    const a = t.indexOf("{"), b = t.lastIndexOf("}");
+    if(a===-1||b===-1) return null;
+    try { return JSON.parse(t.slice(a,b+1)); } catch(e){ return null; }
+  }
+
+  async function send(){
+    const text = input.value.trim();
+    if(text==="" && !attachedDataUrl) return;
+    if(thread.querySelector(".empty")) thread.innerHTML="";
+    const img = attachedDataUrl;
+    let uhtml = (text||"Help me with this screen") + (img?`<div class="thumb"><img src="${img}"></div>`:"");
+    bubble("me", uhtml);
+    input.value=""; autosize(input); clearAttach();
+
+    const tip=document.createElement("div");
+    tip.className="row";
+    tip.innerHTML=`<div class="av ai">✦</div><div class="typing"><i></i><i></i><i></i></div>`;
+    thread.appendChild(tip); thread.scrollTop=thread.scrollHeight;
+
+    const prompt = `You are How To iPhone, a patient helper teaching a non-technical person how to do something on their iPhone, inside an app or in Settings.
+The user said: "${text || "Help me with what is on my screen"}".${img ? " They attached a screenshot (you cannot see it here, so give the general current steps)." : ""}
+Give the fewest, simplest steps. One single action per step. Describe where the button is and what it looks like. Plain English, no jargon, no em dashes.
+Respond with ONLY a JSON object in this exact shape and nothing else:
+{"summary":"one friendly sentence","app":"app or setting name","version_note":"short version note or empty string","steps":[{"instruction":"one action"}]}`;
+
+    try{
+      const raw = await window.cowork.askClaude(prompt, []);
+      const str = typeof raw === "string" ? raw : (raw && (raw.text || raw.content || JSON.stringify(raw)));
+      tip.remove();
+      const parsed = extractJson(str) || { summary: String(str||"Sorry, I could not generate steps."), steps: [] };
+      renderAnswer(parsed);
+    }catch(err){
+      tip.remove();
+      bubble("ai", `<span class="err">Could not generate an answer here (${esc(String(err))}). The full local version uses your own API key.</span>`);
+    }
+  }
+
+  function renderAnswer(d){
+    lastSteps = d.steps || [];
+    let html = `<div class="answer"><p class="lead">${esc(d.summary||"Here is how to do it.")}</p>`;
+    if(d.version_note){ html += `<div class="vnote">📱 ${esc(d.version_note)}</div>`; }
+    (d.steps||[]).forEach((s,i)=>{
+      html += `<div class="step"><div class="txt"><span class="num">${i+1}</span>${esc(s.instruction)}</div></div>`;
+    });
+    html += `<div class="toolbar">
+       <button class="tbtn" onclick="readAll()">🔊 Read it to me</button>
+       <button class="tbtn ok" onclick="bubble('ai','Wonderful. Anything else you want to do?')">✓ That worked</button>
+       <button class="tbtn warn" onclick="recover()">This is not working</button>
+     </div></div>`;
+    bubble("ai", html);
+  }
+  function recover(){ bubble("ai","No problem, let us fix it. Tap the photo button below, take a fresh screenshot of what is on your screen right now, and send it. I will point to the exact next step from there."); }
+  function readAll(){
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    lastSteps.forEach((s,i)=>{ const u=new SpeechSynthesisUtterance("Step "+(i+1)+". "+s.instruction); u.rate=0.96; speechSynthesis.speak(u); });
+  }
+  greeting();
+</script>
+</body>
+</html>

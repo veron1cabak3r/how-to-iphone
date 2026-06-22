@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Secrets. Never commit your API key.
+.env
+.env.local
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

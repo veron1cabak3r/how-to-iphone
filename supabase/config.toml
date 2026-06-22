@@ -1,0 +1,6 @@
+# How To iPhone. Supabase project config.
+# Replace project_id after running `supabase link --project-ref <your-ref>`.
+project_id = "how-to-iphone"
+
+[functions.help]
+verify_jwt = false

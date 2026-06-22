@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To iPhone. Prototype</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --panel:#F7F7F8;
+    --ink:#1B1F24;
+    --muted:#6B7280;
+    --line:#ECECEF;
+    --accent:#5B5BD6;
+    --accent-dark:#4644C9;
+    --user:#5B5BD6;
+    --hi:#FFC107;
+    --warn:#D9483B;
+    --ok:#1E9E5A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;background:#E9ECF3;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:22px 12px 40px;
+  }
+  .intro{max-width:420px;text-align:center;color:var(--muted);margin-bottom:16px;}
+  .intro h1{color:var(--ink);font-size:20px;margin:0 0 6px;}
+  .intro p{margin:0;font-size:13.5px;line-height:1.5;}
+
+  /* phone */
+  .phone{width:400px;max-width:96vw;height:812px;background:#000;border-radius:54px;padding:12px;
+    box-shadow:0 24px 70px rgba(30,40,80,.30);position:relative;}
+  .screen{background:var(--bg);width:100%;height:100%;border-radius:42px;overflow:hidden;
+    position:relative;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:128px;height:24px;background:#000;border-radius:16px;z-index:40;}
+
+  /* header */
+  .hdr{flex:none;display:flex;align-items:center;justify-content:space-between;padding:46px 18px 12px;border-bottom:1px solid var(--line);background:#fff;}
+  .hdr .name{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;}
+  .logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#6D6AF0,#4644C9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;}
+  .hdr .ic{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);}
+
+  /* thread */
+  .thread{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth;}
+
+  /* empty state */
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:10px 6px 0;}
+  .empty .biglogo{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#6D6AF0,#4644C9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;box-shadow:0 8px 20px rgba(75,70,201,.35);}
+  .empty h2{font-size:23px;margin:6px 0 0;font-weight:800;}
+  .empty p{font-size:15px;color:var(--muted);margin:0;max-width:280px;line-height:1.5;}
+  .suggest{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px;}
+  .scard{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);transition:.15s;}
+  .scard:hover{border-color:var(--accent);background:#FAFAFF;}
+  .scard .e{font-size:20px;}
+
+  /* bubbles */
+  .row{display:flex;gap:10px;align-items:flex-end;}
+  .row.user{flex-direction:row-reverse;}
+  .av{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .av.ai{background:linear-gradient(135deg,#6D6AF0,#4644C9);color:#fff;}
+  .av.me{background:#E7E8EE;color:#4B5563;}
+  .bubble{max-width:80%;padding:13px 15px;border-radius:18px;font-size:15.5px;line-height:1.5;}
+  .bubble.ai{background:var(--panel);border-bottom-left-radius:6px;}
+  .bubble.me{background:var(--user);color:#fff;border-bottom-right-radius:6px;}
+  .bubble.me .thumb{margin-top:8px;}
+  .thumb{width:120px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.4);}
+  .thumb svg{display:block;width:100%;}
+
+  /* step card inside ai answer */
+  .answer .lead{margin:0 0 12px;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;margin-right:8px;}
+  .step .txt{font-size:15px;font-weight:600;line-height:1.45;}
+  .step .img{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .step .img svg{display:block;width:100%;height:auto;}
+  .src{font-size:12.5px;color:var(--muted);margin:2px 2px 12px;display:flex;align-items:center;gap:6px;}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  .tbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink);}
+  .tbtn.warn{color:var(--warn);border-color:#F3C9C4;background:#FFF6F5;}
+  .tbtn.ok{color:var(--ok);border-color:#BFE6CE;background:#F3FBF6;}
+
+  /* typing */
+  .typing{display:flex;gap:5px;padding:14px 16px;background:var(--panel);border-radius:18px;border-bottom-left-radius:6px;width:fit-content;}
+  .typing i{width:8px;height:8px;border-radius:50%;background:#B6BAC6;animation:bob 1.2s infinite;}
+  .typing i:nth-child(2){animation-delay:.15s;} .typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-5px);opacity:1;}}
+
+  /* composer */
+  .composer{flex:none;border-top:1px solid var(--line);background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));}
+  .attach-chip{display:none;align-items:center;gap:8px;background:#EEF0FF;border:1px solid #D8DAFb;color:var(--accent-dark);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:700;margin-bottom:8px;width:fit-content;}
+  .attach-chip.show{display:flex;}
+  .attach-chip .x{cursor:pointer;font-weight:800;opacity:.7;}
+  .bar{display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:6px 6px 6px 8px;}
+  .iconbtn{width:40px;height:40px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none;}
+  .iconbtn:hover{background:#ECECF1;}
+  .bar textarea{flex:1;border:none;background:transparent;resize:none;font-size:16px;font-family:inherit;line-height:1.4;max-height:96px;padding:9px 2px;color:var(--ink);outline:none;}
+  .send{width:40px;height:40px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.15s;}
+  .send:disabled{background:#C9CAD6;cursor:default;}
+  .hint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px;}
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>How To iPhone. Interactive prototype</h1>
+    <p>A familiar chat interface. Attach a screenshot or ask a question, and it walks you through it step by step. Try a suggestion below or type your own.</p>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="hdr">
+        <div class="name"><span class="logo">✦</span> How To iPhone</div>
+        <div class="ic" title="New chat" onclick="reset()">✎</div>
+      </div>
+
+      <div class="thread" id="thread">
+        <!-- empty state injected here -->
+      </div>
+
+      <div class="composer">
+        <div class="attach-chip" id="chip">
+          <span>🖼 Screenshot attached</span>
+          <span class="x" onclick="clearAttach()">✕</span>
+        </div>
+        <div class="bar">
+          <button class="iconbtn" title="Attach a photo" onclick="toggleAttach()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-3 6 5"/></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="Ask how to do something on your phone" oninput="autosize(this);toggleSend()"></textarea>
+          <button class="send" id="sendBtn" disabled onclick="send()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="hint">How To iPhone can make mistakes. It checks the web for the latest steps.</div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  const thread = document.getElementById('thread');
+  const input = document.getElementById('input');
+
+  // ---------- mock annotated screenshots ----------
+  const PULSE = `<animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/>`;
+  const ring = (cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFC107" stroke-width="6">${PULSE}</circle>`;
+  const arrow = (x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D9483B" stroke-width="5"/><polygon points="${x2},${y2} ${x2-13},${y2-3} ${x2-5},${y2+11}" fill="#D9483B"/>`;
+  const frame = inner=>`<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="230" fill="#f6f8fb"/>${inner}</svg>`;
+  const tinyFrame = inner=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#dfe7f1"/>${inner}</svg>`;
+
+  const STEPS = [
+    { txt:"Open WhatsApp and tap the chat with your daughter.",
+      art: frame(`<rect width="320" height="34" fill="#075E54"/><text x="14" y="23" fill="#fff" font-size="14" font-family="sans-serif" font-weight="bold">Chats</text>
+        <rect x="10" y="46" width="300" height="44" rx="10" fill="#fff" stroke="#e2e8f0"/><circle cx="34" cy="68" r="15" fill="#cde6df"/>
+        <text x="58" y="64" font-size="14" font-family="sans-serif" font-weight="bold">Emma (Daughter)</text><text x="58" y="81" font-size="11.5" fill="#7b8794" font-family="sans-serif">Call me later</text>
+        <rect x="10" y="98" width="300" height="44" rx="10" fill="#fff" stroke="#e2e8f0"/><circle cx="34" cy="120" r="15" fill="#dfe3e8"/><text x="58" y="125" font-size="14" font-family="sans-serif">Book Club</text>
+        ${ring(34,68,24)}${arrow(150,180,118,82)}<text x="120" y="200" font-size="12" fill="#D9483B" font-family="sans-serif" font-weight="bold">Tap here</text>`) },
+    { txt:"Tap the plus (+) button at the bottom-left of the chat.",
+      art: frame(`<rect width="320" height="34" fill="#075E54"/><text x="14" y="23" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Emma (Daughter)</text>
+        <rect x="0" y="186" width="320" height="44" fill="#f0f2f5"/><circle cx="28" cy="208" r="16" fill="#fff" stroke="#cbd5e0"/><text x="22" y="215" font-size="22" fill="#075E54" font-family="sans-serif">+</text>
+        <rect x="54" y="194" width="220" height="26" rx="13" fill="#fff" stroke="#cbd5e0"/><text x="64" y="212" font-size="12" fill="#9aa8bc" font-family="sans-serif">Message</text>
+        ${ring(28,208,23)}${arrow(120,160,46,200)}<text x="92" y="150" font-size="12" fill="#D9483B" font-family="sans-serif" font-weight="bold">Tap the plus</text>`) },
+    { txt:"Choose Photos to pick a picture from your phone.",
+      art: frame(`<rect x="40" y="42" width="240" height="150" rx="16" fill="#fff" stroke="#e2e8f0"/>
+        <text x="60" y="78" font-size="15" font-family="sans-serif">📷  Camera</text><line x1="40" y1="92" x2="280" y2="92" stroke="#eef2f7"/>
+        <text x="60" y="124" font-size="15" font-family="sans-serif" font-weight="bold">🖼  Photos</text><line x1="40" y1="138" x2="280" y2="138" stroke="#eef2f7"/>
+        <text x="60" y="170" font-size="15" font-family="sans-serif">📄  Document</text>${ring(160,113,70)}`) },
+    { txt:"Tap your photo, then press the green Send arrow. All done.",
+      art: frame(`<rect x="20" y="34" width="74" height="74" rx="8" fill="#bcd4ec"/><rect x="104" y="34" width="74" height="74" rx="8" fill="#c9e6cf"/><rect x="188" y="34" width="74" height="74" rx="8" fill="#f3d9b5"/>
+        <rect x="104" y="34" width="74" height="74" rx="8" fill="none" stroke="#5B5BD6" stroke-width="5"/>
+        <circle cx="272" cy="186" r="24" fill="#25D366"/><polygon points="263,186 278,179 278,193" fill="#fff"/>
+        ${ring(272,186,30)}${arrow(196,150,254,178)}<text x="120" y="140" font-size="12" fill="#D9483B" font-family="sans-serif" font-weight="bold">Then tap Send</text>`) },
+  ];
+  const userShot = tinyFrame(`<rect width="200" height="26" fill="#075E54"/><text x="10" y="18" fill="#fff" font-size="11" font-family="sans-serif" font-weight="bold">WhatsApp</text>
+    <rect x="8" y="36" width="184" height="30" rx="8" fill="#fff"/><rect x="8" y="74" width="184" height="30" rx="8" fill="#fff"/><rect x="8" y="112" width="184" height="26" rx="8" fill="#eef0f4"/>`);
+
+  let attached=false;
+  const greeting = ()=>{
+    thread.innerHTML = `
+      <div class="empty">
+        <div class="biglogo">✦</div>
+        <h2>How can I help with your phone?</h2>
+        <p>Describe what you are trying to do on your phone in plain English, and attach a screenshot if you can. I will guide you through it.</p>
+      </div>`;
+  };
+
+  function autosize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,96)+'px';}
+  function toggleSend(){document.getElementById('sendBtn').disabled = input.value.trim()==='' && !attached;}
+  function toggleAttach(){attached=true;document.getElementById('chip').classList.add('show');toggleSend();}
+  function clearAttach(){attached=false;document.getElementById('chip').classList.remove('show');toggleSend();}
+  function pick(t){input.value=t;autosize(input);toggleSend();send();}
+  function reset(){attached=false;document.getElementById('chip').classList.remove('show');input.value='';autosize(input);toggleSend();greeting();}
+
+  function bubble(role, html){
+    const row=document.createElement('div');
+    row.className='row '+(role==='me'?'user':'');
+    row.innerHTML=`<div class="av ${role==='me'?'me':'ai'}">${role==='me'?'🙂':'✦'}</div><div class="bubble ${role==='me'?'me':'ai'}">${html}</div>`;
+    thread.appendChild(row);
+    thread.scrollTop=thread.scrollHeight;
+    return row;
+  }
+
+  function send(){
+    const text=input.value.trim();
+    if(text==='' && !attached) return;
+    if(thread.querySelector('.empty')) thread.innerHTML='';
+
+    let umsg = text? text : 'Help me with this screen';
+    let uhtml = umsg + (attached? `<div class="thumb">${userShot}</div>`:'');
+    bubble('me', uhtml);
+
+    const hadShot = attached;
+    input.value='';autosize(input);clearAttach();
+
+    // typing indicator
+    const tip=document.createElement('div');
+    tip.className='row';
+    tip.innerHTML=`<div class="av ai">✦</div><div class="typing"><i></i><i></i><i></i></div>`;
+    thread.appendChild(tip);thread.scrollTop=thread.scrollHeight;
+
+    setTimeout(()=>{ tip.remove(); answer(hadShot); }, 1500);
+  }
+
+  function answer(hadShot){
+    const lead = hadShot
+      ? "Got it. I can see you are in WhatsApp. Here is how to send that photo, step by step."
+      : "Sure. Here is how to send a photo to your daughter in WhatsApp. (I checked the latest version so the buttons match what you see.)";
+    let html = `<div class="answer"><p class="lead">${lead}</p>`;
+    STEPS.forEach((s,i)=>{
+      html += `<div class="step"><div class="txt"><span class="num">${i+1}</span>${s.txt}</div><div class="img">${s.art}</div></div>`;
+    });
+    html += `<div class="src">🔎 Steps checked against WhatsApp Help, June 2026</div>`;
+    html += `<div class="toolbar">
+       <button class="tbtn" onclick="readAll()">🔊 Read it to me</button>
+       <button class="tbtn ok" onclick="bubble('ai','Wonderful. Anything else you want to do?')">✓ That worked</button>
+       <button class="tbtn warn" onclick="recover()">This is not working</button>
+     </div></div>`;
+    bubble('ai', html);
+  }
+
+  function recover(){
+    bubble('ai', "No problem, let us fix it. Tap the photo button below, take a fresh screenshot of what is on your screen right now, and send it. I will point to the exact next step from there.");
+  }
+
+  function readAll(){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    STEPS.forEach((s,i)=>{
+      const u=new SpeechSynthesisUtterance('Step '+(i+1)+'. '+s.txt);
+      u.rate=0.96; speechSynthesis.speak(u);
+    });
+  }
+
+  greeting();
+</script>
+</body>
+</html>
